@@ -79,3 +79,23 @@ python3 remove_links.py ./docs/report.pdf example.com --ignore-case
 ```
 
 This disables all links whose URLs contain `example.com`, while preserving the text content, and writes `./docs/report-modified.pdf`.
+
+## Footer Adder
+
+Add a centered footer text near the bottom of every page without altering existing content flow. The output is written next to the input file with the suffix `-modified`.
+
+```bash
+python3 add_footer.py /path/to/file.pdf "© 2025 <your company>. All rights reserved. Do Not Distribute."
+```
+
+- `--font` optional font name (default: Helvetica)
+- `--size` optional font size in points (default: 9)
+- `--padding` optional bottom padding in points from the page bottom (default: 10)
+
+Example:
+
+```bash
+python3 add_footer.py ./docs/manual.pdf "Confidential — Do Not Distribute" --size 8 --padding 16
+```
+
+This overlays the footer at the bottom center of each page and writes `./docs/manual-modified.pdf`.
